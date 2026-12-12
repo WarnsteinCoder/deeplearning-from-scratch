@@ -1,0 +1,26 @@
+[project]
+name = "deeplearning-from-scratch"
+version = "0.1.0"
+description = "Learning d2l (smolix/d2l-neu) on CPU"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    # d2l library from the new book repo (NOT the old `d2l` on PyPI).
+    "d2l @ git+https://github.com/smolix/d2l-neu.git@main",
+    # Same pins as d2l-neu's `pytorch` extra, but CPU builds.
+    "torch==2.11.0",
+    "torchvision==0.26.0",
+    "jupyter",
+    "ipykernel",
+]
+
+[tool.uv]
+package = false
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+torchvision = { index = "pytorch-cpu" }
